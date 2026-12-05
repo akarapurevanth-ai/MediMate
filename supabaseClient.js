@@ -2,18 +2,20 @@
 // This file initializes the Supabase client using your Project URL and public anon key.
 // Row-Level Security (RLS) ensures users can only access their own private medical records.
 
+(function () {
 const SUPABASE_PROJECT_URL = 'https://ztyuofxqhjotdzaybgwa.supabase.co';
-const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp0eXVvZnhxaGpvdGR6YXliZ3dhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTE2MjQxODAsImV4cCI6MjEwNzIwMDE4MH0.nCv1TuHr46UlfYyn86GP4Sh0wkUUOSHLzWTyN_TazmE';
+
+const SUPABASE_ANON_KEY = 'sb_publishable_pwj4xFDIZCQOwt06rYeiOA_Q87guJdp';
 
 // Create Supabase client instance
-const supabase = (typeof window !== 'undefined' && window.supabase)
+const supabase = (typeof window !== 'undefined' && window.supabase && typeof window.supabase.createClient === 'function')
   ? window.supabase.createClient(SUPABASE_PROJECT_URL, SUPABASE_ANON_KEY, {
-      auth: {
-        persistSession: true,
-        autoRefreshToken: true,
-        detectSessionInUrl: true
-      }
-    })
+    auth: {
+      persistSession: true,
+      autoRefreshToken: true,
+      detectSessionInUrl: true
+    }
+  })
   : null;
 
 // Expose globally for convenience
@@ -66,7 +68,7 @@ async function authGetSession() {
 }
 
 function authOnStateChange(callback) {
-  if (!supabase) return { data: { subscription: { unsubscribe: () => {} } } };
+  if (!supabase) return { data: { subscription: { unsubscribe: () => { } } } };
   return supabase.auth.onAuthStateChange(callback);
 }
 
@@ -488,3 +490,4 @@ if (typeof window !== 'undefined') {
     dbSaveProfile
   };
 }
+})();
